@@ -170,6 +170,10 @@
     if (progressCount) {
       progressCount.textContent = `${currentScreen} / ${screens.length}`;
     }
+
+    if (currentScreen === 5 && typeof loadAttendanceCount === "function") {
+      loadAttendanceCount();
+    }
   }
 
   // Initialize inert state on inactive screens
@@ -355,11 +359,14 @@
       await tryStartMusic();
     });
   }
-  // 8. Centralized One-Tap Attendance Confirmation (1 Device = 1 Confirmation)
+  // 8. Centralized One-Tap Attendance Confirmation via Supabase RPC
+  const SUPABASE_URL = "https://xcmwgmivsxvfyahoxjwf.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_tL1uHqOEz1wpK1dGkaZ-VQ_LNo6Eq3B";
   const rsvpBtn = document.getElementById("rsvp-btn");
   const rsvpMessage = document.getElementById("rsvp-message");
   const rsvpCount = document.getElementById("rsvp-count");
   const DEVICE_TOKEN_KEY = "pp_engagement_device_token";
+  const CONFIRMED_FLAG_KEY = "pp_engagement_confirmed";
 
   function getOrCreateDeviceToken() {
     try {
@@ -383,6 +390,14 @@
     }
   }
 
+  async function sha256Hex(value) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(value);
+    const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
   function renderRsvpCount(count) {
     if (!rsvpCount || typeof count !== "number" || Number.isNaN(count)) return;
     rsvpCount.textContent =
@@ -396,30 +411,60 @@
     rsvpMessage.hidden = false;
   }
 
+  function supabaseHeaders() {
+    return {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": "application/json",
+    };
+  }
+
+  async function callSupabaseRpc(fnName, payload = {}) {
+    const res = await window.fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+      method: "POST",
+      headers: supabaseHeaders(),
+      body: JSON.stringify(payload),
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      throw new Error(`Supabase RPC ${fnName} failed with ${res.status}`);
+    }
+    const raw = await res.json();
+    return Array.isArray(raw) ? raw[0] : raw;
+  }
+
+  function extractCount(result) {
+    if (typeof result === "number") return result;
+    if (!result || typeof result !== "object") return null;
+    const candidate =
+      result.total_count ?? result.count ?? result.attendance_count ?? result.total;
+    return typeof candidate === "number" ? candidate : Number(candidate);
+  }
+
   const deviceToken = getOrCreateDeviceToken();
 
-  async function loadInitialRsvpStatus() {
+  async function loadAttendanceCount() {
     try {
-      const res = await window.fetch("/api/rsvp", {
-        method: "GET",
-        headers: { "X-Device-Token": deviceToken },
-        cache: "no-store",
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (typeof data.count === "number") {
-        renderRsvpCount(data.count);
-      }
-      if (data.confirmed) {
-        if (rsvpBtn) rsvpBtn.classList.add("is-confirmed");
-        showRsvpMessage("Your presence has already been confirmed. Thank you!");
+      const result = await callSupabaseRpc("get_attendance_count", {});
+      const count = extractCount(result);
+      if (count !== null && !Number.isNaN(count)) {
+        renderRsvpCount(count);
       }
     } catch {
-      // If backend is unreachable, keep count hidden rather than faking a local number.
+      // Keep count hidden if get_attendance_count RPC is unavailable.
     }
   }
 
-  loadInitialRsvpStatus();
+  try {
+    if (window.localStorage.getItem(CONFIRMED_FLAG_KEY) === "true") {
+      if (rsvpBtn) rsvpBtn.classList.add("is-confirmed");
+      showRsvpMessage("Your presence has already been confirmed. Thank you!");
+    }
+  } catch {
+    // Ignore storage access errors.
+  }
+
+  loadAttendanceCount();
 
   if (rsvpBtn) {
     let isSubmitting = false;
@@ -429,20 +474,34 @@
       rsvpBtn.disabled = true;
 
       try {
-        const res = await window.fetch("/api/rsvp", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ deviceToken }),
+        const deviceHash = await sha256Hex(deviceToken);
+        const result = await callSupabaseRpc("confirm_attendance", {
+          p_device_hash: deviceHash,
         });
-        if (!res.ok) throw new Error("Request failed");
-        const data = await res.json();
 
-        if (typeof data.count === "number") {
-          renderRsvpCount(data.count);
+        const count = extractCount(result);
+        if (count !== null && !Number.isNaN(count)) {
+          renderRsvpCount(count);
         }
 
+        const alreadyConfirmed = Boolean(
+          result &&
+            typeof result === "object" &&
+            (result.confirmed === false ||
+              result.already_confirmed === true ||
+              result.alreadyConfirmed === true ||
+              result.status === "already_confirmed" ||
+              result.inserted === false),
+        );
+
         rsvpBtn.classList.add("is-confirmed");
-        if (data.alreadyConfirmed) {
+        try {
+          window.localStorage.setItem(CONFIRMED_FLAG_KEY, "true");
+        } catch {
+          // Ignore storage errors.
+        }
+
+        if (alreadyConfirmed) {
           showRsvpMessage(
             "Your presence has already been confirmed. Thank you!",
           );
@@ -453,7 +512,7 @@
         }
       } catch {
         showRsvpMessage(
-          "Unable to reach the confirmation server right now. Please try again in a moment.",
+          "Unable to confirm your presence right now. Please try again in a moment.",
         );
       } finally {
         isSubmitting = false;
