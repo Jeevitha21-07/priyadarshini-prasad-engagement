@@ -273,90 +273,82 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // 7. Background Music (Autoplay on load, gesture-unlock fallback, continuous across screens)
+    // 7. Background Music (Start on Open Invitation, continuous across screens)
   const musicToggle = document.getElementById("music-toggle");
   const bgAudio = document.getElementById("bg-audio");
+
   let isPlaying = false;
   let userMuted = false;
-  let unlockAttached = false;
 
   function setMusicState(playing) {
     isPlaying = playing;
+
     if (!musicToggle) return;
+
     musicToggle.classList.toggle("is-playing", playing);
     musicToggle.setAttribute("aria-pressed", String(playing));
     musicToggle.setAttribute(
       "aria-label",
-      playing ? "Mute background music" : "Play background music",
+      playing ? "Pause background music" : "Play background music"
     );
+
     const label = musicToggle.querySelector(".music-label");
-    if (label) label.textContent = playing ? "Playing" : "Music";
-  }
 
-  function removeUnlockListeners() {
-    if (!unlockAttached) return;
-    unlockAttached = false;
-    window.removeEventListener("pointerdown", handleFirstInteraction, true);
-    window.removeEventListener("keydown", handleFirstInteraction, true);
-    window.removeEventListener("touchstart", handleFirstInteraction, true);
-  }
-
-  async function tryStartMusic() {
-    if (!bgAudio || userMuted) return false;
-    if (!bgAudio.paused) {
-      setMusicState(true);
-      removeUnlockListeners();
-      return true;
+    if (label) {
+      label.textContent = playing ? "Playing" : "Music";
     }
+  }
+
+  async function startMusic() {
+    if (!bgAudio || userMuted) return false;
 
     try {
       bgAudio.loop = true;
       bgAudio.volume = 0.45;
-      await bgAudio.play();
+
+      if (bgAudio.paused) {
+        await bgAudio.play();
+      }
+
       setMusicState(true);
-      removeUnlockListeners();
       return true;
-    } catch {
-      // Browser blocked unmuted autoplay; wait silently for first user gesture.
+
+    } catch (error) {
+      console.error("Background music failed:", error);
       setMusicState(false);
       return false;
     }
   }
 
-  function handleFirstInteraction(event) {
-    if (userMuted) {
-      removeUnlockListeners();
-      return;
-    }
-    if (event.target && event.target.closest("#music-toggle")) {
-      return;
-    }
-    tryStartMusic();
-  }
-
   if (bgAudio) {
-    tryStartMusic().then((started) => {
-      if (!started && !userMuted && !unlockAttached) {
-        unlockAttached = true;
-        window.addEventListener("pointerdown", handleFirstInteraction, true);
-        window.addEventListener("keydown", handleFirstInteraction, true);
-        window.addEventListener("touchstart", handleFirstInteraction, true);
-      }
+    bgAudio.addEventListener("play", () => setMusicState(true));
+    bgAudio.addEventListener("pause", () => setMusicState(false));
+
+    bgAudio.addEventListener("error", () => {
+      console.error("Music file could not be loaded:", bgAudio.error);
+      setMusicState(false);
     });
   }
 
+  // Start music directly when the visitor opens the invitation.
+  if (openBtn) {
+    openBtn.addEventListener("click", () => {
+      userMuted = false;
+      startMusic();
+    }, { capture: true });
+  }
+
+  // Music button: pause and resume.
   if (musicToggle && bgAudio) {
     musicToggle.addEventListener("click", async () => {
-      if (isPlaying || !bgAudio.paused) {
+      if (!bgAudio.paused) {
         userMuted = true;
         bgAudio.pause();
-        removeUnlockListeners();
         setMusicState(false);
-        return;
+      } else {
+        userMuted = false;
+        await startMusic();
       }
-
-      userMuted = false;
-      await tryStartMusic();
     });
   }
   // 8. Centralized One-Tap Attendance Confirmation via Supabase RPC
