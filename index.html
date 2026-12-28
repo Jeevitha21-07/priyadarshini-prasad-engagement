@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#4A0E1B" />
+    <title>Priyadarshini S &amp; Prasad S | Engagement Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Shared Ambient Layer (Golden Sparkles & Gentle Petals) -->
+    <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Optional Background Music Toggle -->
+    <button
+      class="music-toggle"
+      id="music-toggle"
+      type="button"
+      aria-label="Play background music"
+      aria-pressed="false"
+      title="Toggle ambient music"
+    >
+      <span class="music-bars" aria-hidden="true"> <i></i><i></i><i></i> </span>
+      <span class="music-label">Music</span>
+    </button>
+    <audio
+      id="bg-audio"
+      src="assets/engagement-music.mp3.mp3"
+      loop
+      preload="auto"
+    ></audio>
+
+    <!-- Full-Viewport Interactive Stage -->
+    <div class="stage" id="stage">
+      <!-- Persistent Royal Invitation Artwork Frame (Background Layer z-index: 1) -->
+      <div class="royal-frame" aria-hidden="true">
+        <div class="paper-texture"></div>
+        <div class="mandala-bg"></div>
+        <div class="gold-border-outer"></div>
+        <div class="gold-border-inner"></div>
+        <div class="scattered-motifs" id="scattered-motifs"></div>
+
+        <!-- Single Unified Top Center Indian Floral & Peacock-Feather Crest (no repeated identical symbols) -->
+        <svg class="header-crest" viewBox="0 0 320 64" fill="none">
+          <path
+            d="M24 34C68 34 102 28 136 22M296 34C252 34 218 28 184 22"
+            stroke="#C69C53"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M66 31C76 22 90 22 98 29M254 31C244 22 230 22 222 29"
+            stroke="rgba(92,22,36,0.45)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <!-- Center Lotus / Kalash Crest -->
+          <path
+            d="M160 8C166 16 168 24 160 32C152 24 154 16 160 8Z"
+            fill="rgba(92,22,36,0.85)"
+            stroke="#C69C53"
+            stroke-width="1.3"
+          />
+          <path
+            d="M160 14C172 17 178 24 172 34C166 30 163 24 160 14Z"
+            fill="rgba(198,156,83,0.35)"
+            stroke="#C69C53"
+            stroke-width="1.2"
+          />
+          <path
+            d="M160 14C148 17 142 24 148 34C154 30 157 24 160 14Z"
+            fill="rgba(198,156,83,0.35)"
+            stroke="#C69C53"
+            stroke-width="1.2"
+          />
+          <circle cx="160" cy="40" r="3.2" fill="#C69C53" />
+          <circle cx="114" cy="27" r="2.5" fill="#C78A8F" />
+          <circle cx="206" cy="27" r="2.5" fill="#C78A8F" />
+        </svg>
+
+        <!-- Detailed Ornamental Peacock Illustrations integrated into the background border -->
+        <svg
+          class="bg-peacock bg-peacock--left"
+          viewBox="0 0 240 240"
+          fill="none"
+        >
+          <!-- Fanning Tail Feathers with Eye-Spots (Ocelli) -->
+          <path
+            d="M132 176C94 176 48 156 20 120C32 104 54 106 78 124C52 94 42 64 56 44C76 54 96 82 110 116C100 80 104 46 122 30C138 48 142 84 136 122"
+            fill="rgba(92,22,36,0.08)"
+            stroke="#C69C53"
+            stroke-width="1.4"
+          />
+          <!-- Feather Eye-Spots -->
+          <g>
+            <ellipse
+              cx="38"
+              cy="120"
+              rx="8"
+              ry="5.5"
+              transform="rotate(-24 38 120)"
+              fill="rgba(74,107,110,0.32)"
+              stroke="#C69C53"
+              stroke-width="1.2"
+            />
+            <circle cx="38" cy="120" r="2.3" fill="#5C1624" />
+            <ellipse
+              cx="64"
+              cy="70"
+              rx="8.5"
+              ry="5.8"
+              transform="rotate(-48 64 70)"
+              fill="rgba(74,107,110,0.32)"
+              stroke="#C69C53"
+              stroke-width="1.2"
+            />
+            <circle cx="64" cy="70" r="2.4" fill="#5C1624" />
+            <ellipse
+              cx="118"
+              cy="52"
+              rx="8.5"
+              ry="5.8"
+              transform="rotate(-76 118 52)"
+              fill="rgba(74,107,110,0.32)"
+              stroke="#C69C53"
+              stroke-width="1.2"
+            />
+            <circle cx="118" cy="52" r="2.4" fill="#5C1624" />
+            <ellipse
+              cx="88"
+              cy="134"
+              rx="7"
+              ry="4.8"
+              transform="rotate(-18 88 134)"
+              fill="rgba(199,138,143,0.35)"
+              stroke="#C69C53"
+              stroke-width="1.1"
+            />
+            <circle cx="88" cy="134" r="2" fill="#5C1624" />
+          </g>
+          <!-- Peacock Body, Neck, Head & Crown -->
+          <path
+            d="M126 176C150 176 168 160 170 138C172 118 158 102 166 80C170 68 182 62 192 66C198 69 200 76 194 80C188 83 182 80 180 75"
+            fill="rgba(92,22,36,0.14)"
+            stroke="#5C1624"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <!-- Beak & Eye -->
+          <path d="M196 68L206 71L197 74" fill="#C69C53" />
+          <circle cx="187" cy="69" r="1.8" fill="#3A241E" />
+          <!-- Royal Crown Plumes -->
+          <path
+            d="M178 63L174 51M182 62L182 49M186 63L190 52"
+            stroke="#C69C53"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+          <circle cx="174" cy="50" r="1.8" fill="#C69C53" />
+          <circle cx="182" cy="48" r="1.8" fill="#C69C53" />
+          <circle cx="190" cy="51" r="1.8" fill="#C69C53" />
+          <!-- Wing Detail -->
+          <path
+            d="M138 158C152 150 158 136 154 124C144 132 134 144 132 158Z"
+            fill="rgba(198,156,83,0.22)"
+            stroke="#C69C53"
+            stroke-width="1.2"
+          />
+        </svg>
+
+        <svg
+          class="bg-peacock bg-peacock--right"
+          viewBox="0 0 240 240"
+          fill="none"
+        >
+          <g transform="translate(240,0) scale(-1,1)">
+            <path
+              d="M132 176C94 176 48 156 20 120C32 104 54 106 78 124C52 94 42 64 56 44C76 54 96 82 110 116C100 80 104 46 122 30C138 48 142 84 136 122"
+              fill="rgba(92,22,36,0.08)"
+              stroke="#C69C53"
+              stroke-width="1.4"
+            />
+            <ellipse
+              cx="38"
+              cy="120"
+              rx="8"
+              ry="5.5"
+              transform="rotate(-24 38 120)"
+              fill="rgba(74,107,110,0.32)"
+              stroke="#C69C53"
+              stroke-width="1.2"
+            />
+            <circle cx="38" cy="120" r="2.3" fill="#5C1624" />
+            <ellipse
+              cx="64"
+              cy="70"
+              rx="8.5"
+              ry="5.8"
+              transform="rotate(-48 64 70)"
+              fill="rgba(74,107,110,0.32)"
+              stroke="#C69C53"
+              stroke-width="1.2"
+            />
+            <circle cx="64" cy="70" r="2.4" fill="#5C1624" />
+            <ellipse
+              cx="118"
+              cy="52"
+              rx="8.5"
+              ry="5.8"
+              transform="rotate(-76 118 52)"
+              fill="rgba(74,107,110,0.32)"
+              stroke="#C69C53"
+              stroke-width="1.2"
+            />
+            <circle cx="118" cy="52" r="2.4" fill="#5C1624" />
+            <ellipse
+              cx="88"
+              cy="134"
+              rx="7"
+              ry="4.8"
+              transform="rotate(-18 88 134)"
+              fill="rgba(199,138,143,0.35)"
+              stroke="#C69C53"
+              stroke-width="1.1"
+            />
+            <circle cx="88" cy="134" r="2" fill="#5C1624" />
+            <path
+              d="M126 176C150 176 168 160 170 138C172 118 158 102 166 80C170 68 182 62 192 66C198 69 200 76 194 80C188 83 182 80 180 75"
+              fill="rgba(92,22,36,0.14)"
+              stroke="#5C1624"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path d="M196 68L206 71L197 74" fill="#C69C53" />
+            <circle cx="187" cy="69" r="1.8" fill="#3A241E" />
+            <path
+              d="M178 63L174 51M182 62L182 49M186 63L190 52"
+              stroke="#C69C53"
+              stroke-width="1.3"
+              stroke-linecap="round"
+            />
+            <circle cx="174" cy="50" r="1.8" fill="#C69C53" />
+            <circle cx="182" cy="48" r="1.8" fill="#C69C53" />
+            <circle cx="190" cy="51" r="1.8" fill="#C69C53" />
+            <path
+              d="M138 158C152 150 158 136 154 124C144 132 134 144 132 158Z"
+              fill="rgba(198,156,83,0.22)"
+              stroke="#C69C53"
+              stroke-width="1.2"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <!-- =========================================================
+           SCREEN 1: OPENING ENVELOPE
+           ========================================================= -->
+      <section
+        class="screen screen--1 is-active"
+        data-screen="1"
+        aria-label="Opening Invitation"
+      >
+        <div class="bg-artwork bg-artwork--cover" aria-hidden="true">
+          <img
+            src="assets/couple-portrait-2.png"
+            alt=""
+            class="artwork-silhouette--subtle"
+          />
+        </div>
+
+        <div class="screen-inner screen-inner--center">
+          <p class="eyebrow">Betrothal Ceremony · Engagement Invitation</p>
+
+          <div class="envelope" id="envelope" aria-hidden="true">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter">
+              <span class="envelope-script">Priyadarshini &amp; Prasad</span>
+              <small>January 20, 2027 · Bengaluru</small>
+            </div>
+            <div class="envelope-flap"></div>
+            <div class="seal"><span>P&amp;P</span></div>
+          </div>
+
+          <h1 class="cover-title">You Are Invited</h1>
+          <p class="cover-subtitle">
+            Tap below to unseal our engagement invitation.
+          </p>
+
+          <div class="nav-actions">
+            <button class="btn btn-gold" id="open-invite" type="button">
+              <span>Open Your Invitation</span>
+              <span aria-hidden="true">✦</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 2: THE COUPLE (WITH couple-outdoor.jpg IN FOREGROUND)
+           ========================================================= -->
+      <section
+        class="screen screen--2"
+        data-screen="2"
+        aria-label="The Couple"
+        aria-hidden="true"
+      >
+        <div class="screen-inner screen-inner--couple">
+          <div class="couple-composition">
+            <p class="eyebrow">Together with our families</p>
+
+            <h2 class="couple-names">
+              <span class="name-line name-bride">Priyadarshini S</span>
+              <span class="name-amp" aria-label="and">&amp;</span>
+              <span class="name-line name-groom">Prasad S</span>
+            </h2>
+
+            <div class="gold-divider" aria-hidden="true">
+              <span></span><i>✦</i><span></span>
+            </div>
+
+            <p class="invite-copy">
+              With the blessings of our families, we joyfully invite you to
+              celebrate the beginning of our forever.
+            </p>
+
+            <div class="nav-actions">
+              <button class="btn btn-outline" data-prev type="button">
+                ← Previous
+              </button>
+              <button class="btn btn-burgundy" data-next type="button">
+                Continue →
+              </button>
+            </div>
+          </div>
+
+          <!-- Foreground Couple Outdoor Photo (z-index: 6, blended into parchment) -->
+          <div class="couple-foreground-wrap">
+            <img
+              src="assets/couple-outdoor.jpg"
+              alt="Priyadarshini S and Prasad S smiling together in ivory and gold traditional attire"
+              class="couple-outdoor-artwork"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 3: THE CELEBRATION DATE & COUNTDOWN
+           ========================================================= -->
+      <section
+        class="screen screen--3"
+        data-screen="3"
+        aria-label="The Celebration Date"
+        aria-hidden="true"
+      >
+        <div class="screen-inner screen-inner--center">
+          <p class="eyebrow">Auspicious Muhurtham</p>
+          <h2 class="screen-heading">The Celebration Date</h2>
+
+          <div class="date-composition">
+            <p class="date-month">January 2027</p>
+            <div class="date-focal">
+              <span class="date-weekday">Wednesday</span>
+              <span class="date-num">20</span>
+              <span class="date-time">10:30 AM – 11:30 AM</span>
+            </div>
+          </div>
+
+          <div class="gold-divider" aria-hidden="true">
+            <span></span><i>❀</i><span></span>
+          </div>
+
+          <div class="countdown" id="countdown" aria-live="polite">
+            <div class="unit"><span id="days">—</span><small>Days</small></div>
+            <div class="unit">
+              <span id="hours">—</span><small>Hours</small>
+            </div>
+            <div class="unit">
+              <span id="minutes">—</span><small>Minutes</small>
+            </div>
+            <div class="unit">
+              <span id="seconds">—</span><small>Seconds</small>
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <button class="btn btn-outline" data-prev type="button">
+              ← Previous
+            </button>
+            <button class="btn btn-burgundy" data-next type="button">
+              Discover the Venue →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 4: THE VENUE (ARCHITECTURAL LINE ART ILLUSTRATION)
+           ========================================================= -->
+      <section
+        class="screen screen--4"
+        data-screen="4"
+        aria-label="The Venue"
+        aria-hidden="true"
+      >
+        <!-- Grand Royal Indian Venue Building Line-Art Illustration (Background z-index: 2) -->
+        <div class="bg-artwork bg-artwork--venue" aria-hidden="true">
+          <svg class="venue-building-art" viewBox="0 0 640 340" fill="none">
+            <!-- Base Steps & Plinth -->
+            <path
+              d="M50 310H590M74 298H566M94 286H546"
+              stroke="rgba(138,100,56,0.45)"
+              stroke-width="1.6"
+            />
+            <!-- Left & Right Palace Wings -->
+            <path
+              d="M110 286V180H210M430 180H530V286"
+              stroke="rgba(198,156,83,0.45)"
+              stroke-width="1.5"
+            />
+            <!-- Wing Side Domes (Chhatris) -->
+            <path
+              d="M132 180C132 152 158 140 160 128C162 140 188 152 188 180"
+              stroke="rgba(138,100,56,0.48)"
+              stroke-width="1.4"
+            />
+            <path
+              d="M452 180C452 152 478 140 480 128C482 140 508 152 508 180"
+              stroke="rgba(138,100,56,0.48)"
+              stroke-width="1.4"
+            />
+            <!-- Wing Arched Windows -->
+            <path
+              d="M135 286V228C135 212 150 202 160 202C170 202 185 212 185 228V286"
+              stroke="rgba(198,156,83,0.4)"
+              stroke-width="1.3"
+            />
+            <path
+              d="M455 286V228C455 212 470 202 480 202C490 202 505 212 505 228V286"
+              stroke="rgba(198,156,83,0.4)"
+              stroke-width="1.3"
+            />
+            <!-- Central Grand Hall -->
+            <path
+              d="M210 286V136H430V286"
+              stroke="rgba(138,100,56,0.52)"
+              stroke-width="1.6"
+            />
+            <!-- Central Royal Dome & Finial (Kalash) -->
+            <path
+              d="M242 136C242 78 308 54 320 32C332 54 398 78 398 136"
+              stroke="rgba(198,156,83,0.58)"
+              stroke-width="1.8"
+            />
+            <path d="M320 16V32" stroke="#C69C53" stroke-width="1.8" />
+            <circle cx="320" cy="22" r="3" fill="#C69C53" opacity="0.65" />
+            <!-- Grand Scalloped Entrance Arch -->
+            <path
+              d="M256 286V200C256 164 286 146 320 146C354 146 384 164 384 200V286"
+              stroke="rgba(138,100,56,0.55)"
+              stroke-width="1.7"
+            />
+            <path
+              d="M274 286V208C274 180 296 166 320 166C344 166 366 180 366 208V286"
+              stroke="rgba(198,156,83,0.42)"
+              stroke-width="1.3"
+              stroke-dasharray="5 4"
+            />
+          </svg>
+        </div>
+
+        <div class="screen-inner screen-inner--center">
+          <p class="eyebrow">Where We Gather</p>
+          <h2 class="venue-name">South Grand</h2>
+
+          <div class="gold-divider" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+
+          <p class="venue-address">
+            <span class="reveal-line"
+              >7th Main Road, Uttarahalli Main Road,</span
+            >
+            <span class="reveal-line">KSRTC Layout, Chikkalasandra,</span>
+            <span class="reveal-line">Bengaluru, Karnataka 560061.</span>
+          </p>
+
+          <div class="nav-actions nav-actions--wrap">
+            <a
+              class="btn btn-gold"
+              href="https://www.google.com/maps/search/?api=1&amp;query=South%20Grand%2C%207th%20Main%20Road%2C%20Uttarahalli%20Main%20Road%2C%20KSRTC%20Layout%2C%20Chikkalasandra%2C%20Bengaluru%2C%20Karnataka%20560061"
+              target="_blank"
+              rel="noopener"
+            >
+              Get Directions
+            </a>
+          </div>
+
+          <div class="nav-actions">
+            <button class="btn btn-outline" data-prev type="button">
+              ← Previous
+            </button>
+            <button class="btn btn-burgundy" data-next type="button">
+              Continue →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 5: RSVP & CLOSING (COUPLE FOREGROUND + CHOCOLATE SURPRISE)
+           ========================================================= -->
+      <section
+        class="screen screen--5"
+        data-screen="5"
+        aria-label="RSVP and Closing"
+        aria-hidden="true"
+      >
+        <div class="screen-inner screen-inner--couple">
+          <div class="closing-composition">
+            <p class="eyebrow">Save the Date</p>
+            <h2 class="screen-heading">Join Our Celebration</h2>
+
+            <p class="invite-copy">
+              We would be delighted to celebrate this special moment with you.
+            </p>
+
+            <div class="gold-divider" aria-hidden="true">
+              <span></span><i>✦</i><span></span>
+            </div>
+
+            <p class="rsvp-support">Share your blessings.</p>
+
+            <div class="nav-actions nav-actions--wrap">
+              <button
+                class="btn btn-gold"
+                id="rsvp-btn"
+                type="button"
+              >
+                <span>Bless Us &amp; Confirm Your Presence</span>
+              </button>
+              <a
+                class="btn btn-burgundy"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Engagement%20of%20Priyadarshini%20S%20%26%20Prasad%20S&amp;dates=20270120T050000Z%2F20270120T060000Z&amp;details=With%20joy%20and%20blessings%2C%20please%20join%20us%20for%20our%20engagement.&amp;location=South%20Grand%2C%207th%20Main%20Road%2C%2  Uttarahalli%20Main%20Road%2C%20KSRTC%20Layout%2C%2  Chikkalasandra%2C%2  Bengaluru%2C%2  Karnataka%2  560061"
+                target="_blank"
+                rel="noopener"
+              >
+                Add to Google Calendar
+              </a>
+            </div>
+
+            <p class="rsvp-message" id="rsvp-message" aria-live="polite" hidden></p>
+            <p class="rsvp-count" id="rsvp-count" aria-live="polite" hidden></p>
+
+            <p class="closing-signature">
+              With love, Priyadarshini &amp; Prasad
+            </p>
+
+            <div class="nav-actions">
+              <button class="btn btn-outline" data-prev type="button">
+                ← Previous
+              </button>
+            </div>
+          </div>
+
+          <!-- Foreground Couple Portrait (z-index: 6) -->
+          <div class="couple-foreground-wrap">
+            <img
+              src="assets/couple-portrait-3.png"
+              alt="Priyadarshini S and Prasad S in burgundy and beige formal attire"
+              class="couple-cutout-artwork"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Screen Progress Indicator & Dots -->
+      <nav class="progress-nav" aria-label="Invitation screens">
+        <div class="progress-dots" role="tablist">
+          <button
+            class="dot is-active"
+            data-goto="1"
+            type="button"
+            aria-label="Screen 1: Opening"
+          ></button>
+          <button
+            class="dot"
+            data-goto="2"
+            type="button"
+            aria-label="Screen 2: The Couple"
+          ></button>
+          <button
+            class="dot"
+            data-goto="3"
+            type="button"
+            aria-label="Screen 3: The Date"
+          ></button>
+          <button
+            class="dot"
+            data-goto="4"
+            type="button"
+            aria-label="Screen 4: The Venue"
+          ></button>
+          <button
+            class="dot"
+            data-goto="5"
+            type="button"
+            aria-label="Screen 5: RSVP"
+          ></button>
+        </div>
+        <span class="progress-count" id="progress-count" aria-live="polite"
+          >1 / 5</span
+        >
+      </nav>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
