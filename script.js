@@ -355,11 +355,7 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-<<<<<<< HEAD
   // 7. Background Music (Start on Open Invitation, continuous across screens)
-=======
-    // 7. Background Music (Start on Open Invitation, continuous across screens)
->>>>>>> 7671bea3597100d45a1adbf6d5a91a03237e6205
   const musicToggle = document.getElementById("music-toggle");
   const bgAudio = document.getElementById("bg-audio");
 
@@ -375,11 +371,7 @@
     musicToggle.setAttribute("aria-pressed", String(playing));
     musicToggle.setAttribute(
       "aria-label",
-<<<<<<< HEAD
       playing ? "Pause background music" : "Play background music",
-=======
-      playing ? "Pause background music" : "Play background music"
->>>>>>> 7671bea3597100d45a1adbf6d5a91a03237e6205
     );
 
     const label = musicToggle.querySelector(".music-label");
@@ -402,10 +394,6 @@
 
       setMusicState(true);
       return true;
-<<<<<<< HEAD
-=======
-
->>>>>>> 7671bea3597100d45a1adbf6d5a91a03237e6205
     } catch (error) {
       console.error("Background music failed:", error);
       setMusicState(false);
@@ -425,7 +413,6 @@
 
   // Start music directly when the visitor opens the invitation.
   if (openBtn) {
-<<<<<<< HEAD
     openBtn.addEventListener(
       "click",
       () => {
@@ -434,12 +421,6 @@
       },
       { capture: true },
     );
-=======
-    openBtn.addEventListener("click", () => {
-      userMuted = false;
-      startMusic();
-    }, { capture: true });
->>>>>>> 7671bea3597100d45a1adbf6d5a91a03237e6205
   }
 
   // Music button: pause and resume.
