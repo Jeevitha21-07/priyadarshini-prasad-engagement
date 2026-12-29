@@ -250,11 +250,24 @@ img {
 
 .bg-ganesha--left {
   left: 24px;
+  transform: scaleX(-1);
 }
 
 .bg-ganesha--right {
   right: 24px;
-  transform: scaleX(-1);
+}
+
+/* Transparent Murugan Illustration at Bottom Center (Every Screen) */
+.bg-murugan {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(68px, 8.5vw, 108px);
+  height: auto;
+  opacity: 0.24;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(61, 12, 22, 0.08));
 }
 
 @keyframes peacockSway {
@@ -1315,6 +1328,12 @@ img {
 
   .bg-ganesha--right {
     right: 20px;
+  }
+
+  .bg-murugan {
+    bottom: 14px;
+    width: 56px;
+    opacity: 0.2;
   }
 
   .parent-line {

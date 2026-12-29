@@ -50,32 +50,32 @@
       </svg>
     `;
 
-    // Positioned around outer decorative margins so center text & couple photos stay unobstructed
+    // Positioned around outer decorative margins so center text, couple photos & top Ganesha corners stay unobstructed
     const placements = [
-      { type: "rings", left: "4%", top: "10%", rot: "-12deg", delay: "0s" },
-      { type: "magnet", left: "9%", top: "24%", rot: "-7deg", delay: "-1.1s" },
-      { type: "gif", left: "2%", top: "30%", rot: "5deg", delay: "-0.6s" },
+      { type: "rings", left: "3%", top: "24%", rot: "-12deg", delay: "0s" },
+      { type: "magnet", left: "11%", top: "29%", rot: "-7deg", delay: "-1.1s" },
+      { type: "gif", left: "3%", top: "38%", rot: "5deg", delay: "-0.6s" },
       {
         type: "dbc-emoji",
-        left: "15%",
-        top: "14%",
+        left: "16%",
+        top: "10%",
         rot: "10deg",
         delay: "-1.2s",
       },
-      { type: "idol", left: "89%", top: "18%", rot: "4deg", delay: "-2.4s" },
+      { type: "idol", left: "90%", top: "26%", rot: "4deg", delay: "-2.4s" },
       {
         type: "dbc-img",
-        left: "84%",
-        top: "10%",
+        left: "79%",
+        top: "8%",
         rot: "-8deg",
         delay: "-2.1s",
       },
-      { type: "rings", left: "90%", top: "34%", rot: "14deg", delay: "-0.8s" },
-      { type: "store", left: "3%", top: "52%", rot: "-6deg", delay: "-1.6s" },
+      { type: "rings", left: "89%", top: "36%", rot: "14deg", delay: "-0.8s" },
+      { type: "store", left: "3%", top: "56%", rot: "-6deg", delay: "-1.6s" },
       {
         type: "dbc-emoji",
-        left: "6%",
-        top: "40%",
+        left: "8%",
+        top: "47%",
         rot: "-15deg",
         delay: "-3.1s",
       },
@@ -84,7 +84,7 @@
       {
         type: "dbc-img",
         left: "92%",
-        top: "45%",
+        top: "46%",
         rot: "12deg",
         delay: "-1.8s",
       },
