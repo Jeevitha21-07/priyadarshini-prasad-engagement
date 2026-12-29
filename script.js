@@ -55,20 +55,56 @@
       { type: "rings", left: "4%", top: "10%", rot: "-12deg", delay: "0s" },
       { type: "magnet", left: "9%", top: "24%", rot: "-7deg", delay: "-1.1s" },
       { type: "gif", left: "2%", top: "30%", rot: "5deg", delay: "-0.6s" },
-      { type: "dbc-emoji", left: "15%", top: "14%", rot: "10deg", delay: "-1.2s" },
+      {
+        type: "dbc-emoji",
+        left: "15%",
+        top: "14%",
+        rot: "10deg",
+        delay: "-1.2s",
+      },
       { type: "idol", left: "89%", top: "18%", rot: "4deg", delay: "-2.4s" },
-      { type: "dbc-img", left: "84%", top: "10%", rot: "-8deg", delay: "-2.1s" },
+      {
+        type: "dbc-img",
+        left: "84%",
+        top: "10%",
+        rot: "-8deg",
+        delay: "-2.1s",
+      },
       { type: "rings", left: "90%", top: "34%", rot: "14deg", delay: "-0.8s" },
       { type: "store", left: "3%", top: "52%", rot: "-6deg", delay: "-1.6s" },
-      { type: "dbc-emoji", left: "6%", top: "40%", rot: "-15deg", delay: "-3.1s" },
+      {
+        type: "dbc-emoji",
+        left: "6%",
+        top: "40%",
+        rot: "-15deg",
+        delay: "-3.1s",
+      },
       { type: "magnet", left: "88%", top: "56%", rot: "9deg", delay: "-2.9s" },
       { type: "gif", left: "91%", top: "73%", rot: "-8deg", delay: "-1.4s" },
-      { type: "dbc-img", left: "92%", top: "45%", rot: "12deg", delay: "-1.8s" },
+      {
+        type: "dbc-img",
+        left: "92%",
+        top: "45%",
+        rot: "12deg",
+        delay: "-1.8s",
+      },
       { type: "rings", left: "7%", top: "70%", rot: "8deg", delay: "-2.7s" },
       { type: "idol", left: "15%", top: "76%", rot: "-5deg", delay: "-0.9s" },
-      { type: "dbc-emoji", left: "83%", top: "68%", rot: "-10deg", delay: "-0.4s" },
+      {
+        type: "dbc-emoji",
+        left: "83%",
+        top: "68%",
+        rot: "-10deg",
+        delay: "-0.4s",
+      },
       { type: "store", left: "79%", top: "80%", rot: "6deg", delay: "-2.0s" },
-      { type: "dbc-emoji", left: "23%", top: "84%", rot: "16deg", delay: "-2.2s" },
+      {
+        type: "dbc-emoji",
+        left: "23%",
+        top: "84%",
+        rot: "16deg",
+        delay: "-2.2s",
+      },
       { type: "gif", left: "12%", top: "86%", rot: "-4deg", delay: "-2.8s" },
       { type: "rings", left: "72%", top: "85%", rot: "-14deg", delay: "-1.5s" },
     ];
@@ -108,11 +144,49 @@
 
   // 2. Staggered Line-by-Line Text Reveal Setup across all 5 screens
   const revealSelectorsByScreen = {
-    1: [".eyebrow", ".envelope", ".cover-title", ".cover-subtitle", ".nav-actions"],
-    2: [".eyebrow", ".name-bride", ".name-amp", ".name-groom", ".gold-divider", ".invite-copy", ".nav-actions"],
-    3: [".eyebrow", ".screen-heading", ".date-month", ".date-weekday", ".date-num", ".date-time", ".gold-divider", ".countdown", ".nav-actions"],
-    4: [".eyebrow", ".venue-name", ".gold-divider", ".venue-address .reveal-line", ".nav-actions"],
-    5: [".eyebrow", ".screen-heading", ".invite-copy", ".gold-divider", ".rsvp-support", ".nav-actions", ".closing-signature"],
+    1: [
+      ".eyebrow",
+      ".envelope",
+      ".cover-title",
+      ".cover-subtitle",
+      ".nav-actions",
+    ],
+    2: [
+      ".eyebrow",
+      ".name-bride",
+      ".name-amp",
+      ".name-groom",
+      ".gold-divider",
+      ".invite-copy",
+      ".nav-actions",
+    ],
+    3: [
+      ".eyebrow",
+      ".screen-heading",
+      ".date-month",
+      ".date-weekday",
+      ".date-num",
+      ".date-time",
+      ".gold-divider",
+      ".countdown",
+      ".nav-actions",
+    ],
+    4: [
+      ".eyebrow",
+      ".venue-name",
+      ".gold-divider",
+      ".venue-address .reveal-line",
+      ".nav-actions",
+    ],
+    5: [
+      ".eyebrow",
+      ".screen-heading",
+      ".invite-copy",
+      ".gold-divider",
+      ".rsvp-support",
+      ".nav-actions",
+      ".closing-signature",
+    ],
   };
 
   function setupScreenReveals() {
@@ -127,13 +201,18 @@
       });
       // Ensure .nav-actions buttons always appear last in DOM order on Screen 5
       orderedItems.sort((a, b) =>
-        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+          ? -1
+          : 1,
       );
       const baseDelay = num === 1 ? 140 : 260;
       const stepDelay = 280;
       orderedItems.forEach((el, idx) => {
         el.classList.add("reveal-item");
-        el.style.setProperty("--reveal-delay", `${baseDelay + idx * stepDelay}ms`);
+        el.style.setProperty(
+          "--reveal-delay",
+          `${baseDelay + idx * stepDelay}ms`,
+        );
       });
     });
   }
@@ -265,98 +344,96 @@
     const secondsEl = document.getElementById("seconds");
 
     if (daysEl) daysEl.textContent = Math.floor(remaining / 86400000);
-    if (hoursEl) hoursEl.textContent = pad(Math.floor(remaining / 3600000) % 24);
-    if (minutesEl) minutesEl.textContent = pad(Math.floor(remaining / 60000) % 60);
-    if (secondsEl) secondsEl.textContent = pad(Math.floor(remaining / 1000) % 60);
+    if (hoursEl)
+      hoursEl.textContent = pad(Math.floor(remaining / 3600000) % 24);
+    if (minutesEl)
+      minutesEl.textContent = pad(Math.floor(remaining / 60000) % 60);
+    if (secondsEl)
+      secondsEl.textContent = pad(Math.floor(remaining / 1000) % 60);
   }
 
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // 7. Background Music (Autoplay on load, gesture-unlock fallback, continuous across screens)
+  // 7. Background Music (Start on Open Invitation, continuous across screens)
   const musicToggle = document.getElementById("music-toggle");
   const bgAudio = document.getElementById("bg-audio");
+
   let isPlaying = false;
   let userMuted = false;
-  let unlockAttached = false;
 
   function setMusicState(playing) {
     isPlaying = playing;
+
     if (!musicToggle) return;
+
     musicToggle.classList.toggle("is-playing", playing);
     musicToggle.setAttribute("aria-pressed", String(playing));
     musicToggle.setAttribute(
       "aria-label",
-      playing ? "Mute background music" : "Play background music",
+      playing ? "Pause background music" : "Play background music",
     );
+
     const label = musicToggle.querySelector(".music-label");
-    if (label) label.textContent = playing ? "Playing" : "Music";
-  }
 
-  function removeUnlockListeners() {
-    if (!unlockAttached) return;
-    unlockAttached = false;
-    window.removeEventListener("pointerdown", handleFirstInteraction, true);
-    window.removeEventListener("keydown", handleFirstInteraction, true);
-    window.removeEventListener("touchstart", handleFirstInteraction, true);
-  }
-
-  async function tryStartMusic() {
-    if (!bgAudio || userMuted) return false;
-    if (!bgAudio.paused) {
-      setMusicState(true);
-      removeUnlockListeners();
-      return true;
+    if (label) {
+      label.textContent = playing ? "Playing" : "Music";
     }
+  }
+
+  async function startMusic() {
+    if (!bgAudio || userMuted) return false;
 
     try {
       bgAudio.loop = true;
       bgAudio.volume = 0.45;
-      await bgAudio.play();
+
+      if (bgAudio.paused) {
+        await bgAudio.play();
+      }
+
       setMusicState(true);
-      removeUnlockListeners();
       return true;
-    } catch {
-      // Browser blocked unmuted autoplay; wait silently for first user gesture.
+    } catch (error) {
+      console.error("Background music failed:", error);
       setMusicState(false);
       return false;
     }
   }
 
-  function handleFirstInteraction(event) {
-    if (userMuted) {
-      removeUnlockListeners();
-      return;
-    }
-    if (event.target && event.target.closest("#music-toggle")) {
-      return;
-    }
-    tryStartMusic();
-  }
-
   if (bgAudio) {
-    tryStartMusic().then((started) => {
-      if (!started && !userMuted && !unlockAttached) {
-        unlockAttached = true;
-        window.addEventListener("pointerdown", handleFirstInteraction, true);
-        window.addEventListener("keydown", handleFirstInteraction, true);
-        window.addEventListener("touchstart", handleFirstInteraction, true);
-      }
+    bgAudio.addEventListener("play", () => setMusicState(true));
+    bgAudio.addEventListener("pause", () => setMusicState(false));
+
+    bgAudio.addEventListener("error", () => {
+      console.error("Music file could not be loaded:", bgAudio.error);
+      setMusicState(false);
     });
   }
 
+  // Start music directly when the visitor opens the invitation.
+  if (openBtn) {
+    openBtn.addEventListener(
+      "click",
+      () => {
+        userMuted = false;
+        startMusic();
+      },
+      { capture: true },
+    );
+  }
+
+  // Music button: pause and resume.
   if (musicToggle && bgAudio) {
     musicToggle.addEventListener("click", async () => {
-      if (isPlaying || !bgAudio.paused) {
+      if (!bgAudio.paused) {
         userMuted = true;
         bgAudio.pause();
-        removeUnlockListeners();
         setMusicState(false);
-        return;
+      } else {
+        userMuted = false;
+        await startMusic();
       }
-
-      userMuted = false;
-      await tryStartMusic();
     });
   }
   // 8. Centralized One-Tap Attendance Confirmation via Supabase RPC
@@ -379,7 +456,9 @@
       } else if (window.crypto && window.crypto.getRandomValues) {
         const bytes = new Uint8Array(16);
         window.crypto.getRandomValues(bytes);
-        token = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+        token = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(
+          "",
+        );
       } else {
         token = `dev_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
       }
@@ -437,7 +516,10 @@
     if (typeof result === "number") return result;
     if (!result || typeof result !== "object") return null;
     const candidate =
-      result.total_count ?? result.count ?? result.attendance_count ?? result.total;
+      result.total_count ??
+      result.count ??
+      result.attendance_count ??
+      result.total;
     return typeof candidate === "number" ? candidate : Number(candidate);
   }
 
@@ -486,12 +568,12 @@
 
         const alreadyConfirmed = Boolean(
           result &&
-            typeof result === "object" &&
-            (result.confirmed === false ||
-              result.already_confirmed === true ||
-              result.alreadyConfirmed === true ||
-              result.status === "already_confirmed" ||
-              result.inserted === false),
+          typeof result === "object" &&
+          (result.confirmed === false ||
+            result.already_confirmed === true ||
+            result.alreadyConfirmed === true ||
+            result.status === "already_confirmed" ||
+            result.inserted === false),
         );
 
         rsvpBtn.classList.add("is-confirmed");
