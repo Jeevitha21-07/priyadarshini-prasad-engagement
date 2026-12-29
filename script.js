@@ -267,6 +267,7 @@
   // 3. Screen 1: Envelope Opening -> Screen 2
   if (openBtn && envelope) {
     openBtn.addEventListener("click", () => {
+      startMusic();
       if (isTransitioning) return;
       isTransitioning = true;
       envelope.classList.add("is-opening");
@@ -411,11 +412,48 @@
     });
   }
 
-  // Attempt automatic background music when website loads.
+  // Attempt automatic background music when website loads, and unlock on first interaction on mobile.
   if (bgAudio) {
+    const unlockEvents = ["pointerdown", "touchstart", "click", "keydown"];
+
+    function removeUnlockListeners() {
+      unlockEvents.forEach((evt) => {
+        document.removeEventListener(evt, handleFirstInteraction, true);
+      });
+    }
+
+    function handleFirstInteraction(event) {
+      if (userMuted || !bgAudio.paused) {
+        removeUnlockListeners();
+        return;
+      }
+      if (musicToggle && musicToggle.contains(event.target)) {
+        return;
+      }
+      startMusic().then((started) => {
+        if (started) {
+          removeUnlockListeners();
+        }
+      });
+    }
+
+    unlockEvents.forEach((evt) => {
+      document.addEventListener(evt, handleFirstInteraction, {
+        capture: true,
+        passive: true,
+      });
+    });
+
+    startMusic().then((started) => {
+      if (started) removeUnlockListeners();
+    });
+
     window.addEventListener("load", () => {
-      userMuted = false;
-      startMusic();
+      if (!userMuted && bgAudio.paused) {
+        startMusic().then((started) => {
+          if (started) removeUnlockListeners();
+        });
+      }
     });
   }
 
