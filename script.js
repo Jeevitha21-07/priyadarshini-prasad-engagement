@@ -411,16 +411,12 @@
     });
   }
 
-  // Start music directly when the visitor opens the invitation.
-  if (openBtn) {
-    openBtn.addEventListener(
-      "click",
-      () => {
-        userMuted = false;
-        startMusic();
-      },
-      { capture: true },
-    );
+  // Attempt automatic background music when website loads.
+  if (bgAudio) {
+    window.addEventListener("load", () => {
+      userMuted = false;
+      startMusic();
+    });
   }
 
   // Music button: pause and resume.
