@@ -237,6 +237,26 @@ img {
   animation-delay: -3.2s;
 }
 
+/* Transparent Ganesha Illustrations at Top Corners (Every Screen) */
+.bg-ganesha {
+  position: absolute;
+  top: 24px;
+  width: clamp(64px, 8.5vw, 112px);
+  height: auto;
+  opacity: 0.24;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(61, 12, 22, 0.08));
+}
+
+.bg-ganesha--left {
+  left: 24px;
+}
+
+.bg-ganesha--right {
+  right: 24px;
+  transform: scaleX(-1);
+}
+
 @keyframes peacockSway {
   0%,
   100% {
@@ -750,6 +770,18 @@ img {
   font-size: clamp(2rem, 4.2vw, 2.85rem);
   color: var(--gold);
   line-height: 0.9;
+}
+
+.parent-line {
+  display: block;
+  margin: 4px 0 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  color: var(--brown-muted);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
 }
 
 .reveal-line {
@@ -1269,6 +1301,25 @@ img {
 
   .bg-peacock--right {
     right: 10px;
+  }
+
+  .bg-ganesha {
+    top: 22px;
+    width: 52px;
+    opacity: 0.2;
+  }
+
+  .bg-ganesha--left {
+    left: 20px;
+  }
+
+  .bg-ganesha--right {
+    right: 20px;
+  }
+
+  .parent-line {
+    margin: 3px 0 6px;
+    font-size: clamp(0.84rem, 3.4vw, 0.96rem);
   }
 
   .chocolate-charm {

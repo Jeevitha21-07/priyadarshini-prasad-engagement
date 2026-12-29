@@ -154,8 +154,10 @@
     2: [
       ".eyebrow",
       ".name-bride",
+      ".parent-bride",
       ".name-amp",
       ".name-groom",
+      ".parent-groom",
       ".gold-divider",
       ".invite-copy",
       ".nav-actions",
