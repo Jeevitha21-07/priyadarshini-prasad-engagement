@@ -470,14 +470,19 @@
       }
     });
   }
-  // 8. Centralized One-Tap Attendance Confirmation via Supabase RPC
+  // 8. Centralized Attendance Confirmation via Supabase RPC (+ optional Google Sheets sync)
   const SUPABASE_URL = "https://xcmwgmivsxvfyahoxjwf.supabase.co";
   const SUPABASE_KEY = "sb_publishable_tL1uHqOEz1wpK1dGkaZ-VQ_LNo6Eq3B";
+  const GOOGLE_SHEETS_WEBHOOK_URL =
+    "https://script.google.com/macros/s/AKfycbx1GdsnjpveWadMkFHvCe-GuXk3lJARwLAAoJ6yk2Ji9nj4icPe6uphaIiI0JcDyCAIhA/exec";
+  const rsvpForm = document.getElementById("rsvp-form");
+  const rsvpNameInput = document.getElementById("rsvp-name");
   const rsvpBtn = document.getElementById("rsvp-btn");
   const rsvpMessage = document.getElementById("rsvp-message");
   const rsvpCount = document.getElementById("rsvp-count");
   const DEVICE_TOKEN_KEY = "pp_engagement_device_token";
   const CONFIRMED_FLAG_KEY = "pp_engagement_confirmed";
+  const CONFIRMED_NAME_KEY = "pp_engagement_guest_name";
 
   function getOrCreateDeviceToken() {
     try {
@@ -571,10 +576,33 @@
     }
   }
 
+  async function syncToGoogleSheets(guestName) {
+    if (!GOOGLE_SHEETS_WEBHOOK_URL) return;
+    try {
+      await window.fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          name: guestName,
+          confirmedAt: new Date().toISOString(),
+        }),
+      });
+    } catch {
+      // Do not block guest confirmation if Google Sheets sync fails.
+    }
+  }
+
   try {
     if (window.localStorage.getItem(CONFIRMED_FLAG_KEY) === "true") {
       if (rsvpBtn) rsvpBtn.classList.add("is-confirmed");
-      showRsvpMessage("Your presence has already been confirmed. Thank you!");
+      if (rsvpForm) rsvpForm.hidden = true;
+      const savedName = window.localStorage.getItem(CONFIRMED_NAME_KEY);
+      showRsvpMessage(
+        savedName
+          ? `Thank you, ${savedName}! Your presence has already been confirmed.`
+          : "Your presence has already been confirmed. Thank you!",
+      );
     }
   } catch {
     // Ignore storage access errors.
@@ -582,10 +610,28 @@
 
   loadAttendanceCount();
 
+  if (rsvpNameInput) {
+    rsvpNameInput.addEventListener("input", () => {
+      rsvpNameInput.classList.remove("is-invalid");
+    });
+  }
+
   if (rsvpBtn) {
     let isSubmitting = false;
     rsvpBtn.addEventListener("click", async () => {
       if (isSubmitting) return;
+
+      const guestName = rsvpNameInput ? rsvpNameInput.value.trim() : "";
+      if (!guestName) {
+        if (rsvpForm) rsvpForm.hidden = false;
+        if (rsvpNameInput) {
+          rsvpNameInput.classList.add("is-invalid");
+          rsvpNameInput.focus();
+        }
+        showRsvpMessage("Please enter your name to confirm your presence.");
+        return;
+      }
+
       isSubmitting = true;
       rsvpBtn.disabled = true;
 
@@ -593,6 +639,7 @@
         const deviceHash = await sha256Hex(deviceToken);
         const result = await callSupabaseRpc("confirm_attendance", {
           p_device_hash: deviceHash,
+          p_guest_name: guestName,
         });
 
         const count = extractCount(result);
@@ -611,8 +658,10 @@
         );
 
         rsvpBtn.classList.add("is-confirmed");
+        if (rsvpForm) rsvpForm.hidden = true;
         try {
           window.localStorage.setItem(CONFIRMED_FLAG_KEY, "true");
+          window.localStorage.setItem(CONFIRMED_NAME_KEY, guestName);
         } catch {
           // Ignore storage errors.
         }
@@ -622,8 +671,9 @@
             "Your presence has already been confirmed. Thank you!",
           );
         } else {
+          await syncToGoogleSheets(guestName);
           showRsvpMessage(
-            "Thank you! Your presence has been confirmed. We look forward to celebrating with you!",
+            `Thank you, ${guestName}! Your presence has been confirmed. We look forward to celebrating with you!`,
           );
         }
       } catch {
